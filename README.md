@@ -1,4 +1,4 @@
-# acn-traffic
+# ac-note-traffic
 
 Live-traffic snapshots for the **AIRLINE SAGA ATC** game on [ac-note](https://www.ac-note.com/).
 
