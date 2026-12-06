@@ -1,4 +1,4 @@
-# AIRLINE SAGA 관제편 「실제 교통 근무」 — 15분마다 adsb.lol에서 하네다 · 인천 둘레 교통을 받아 traffic-data 가지에 덮어씀
+# AIRLINE SAGA 관제편 「실제 교통 근무」 — 15분마다 adsb.lol에서 하네다 · 인천 · 김해 둘레 교통을 받아 traffic-data 가지에 덮어씀
 # 2026-12-04 사이트 저장소(aviation-career-note)에서 이 공개 저장소로 옮김 — 공개 저장소라 Actions 시간이 들지 않음
 # 기록이 쌓이지 않게 커밋 하나로 덮어씀. 게임은 raw.githubusercontent.com/OCW-1027/ac-note-traffic/traffic-data/<공항>.json 을 읽음
 name: atc-traffic
