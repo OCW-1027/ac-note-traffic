@@ -10,7 +10,8 @@ from datetime import datetime, timezone, timedelta
 OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
 APTS = {'rjtt': (35.5533, 139.7811, 80), 'rksi': (37.4602, 126.4407, 80),      # 위도, 경도, 반지름(NM, adsb.lol 최대 250)
         'rkpk': (35.1795, 128.9382, 80),                                          # 김해 2026-12-06 추가(관제편 139차) — 15분마다 3번 = 하루 288번
-        'rjcc': (42.7752, 141.6923, 80)}                                          # 신치토세 2026-12-07 추가(관제편 149차)
+        'rjcc': (42.7752, 141.6923, 80),                                          # 신치토세 2026-12-07 추가(관제편 149차)
+        'rjff': (33.5844, 130.4517, 80)}                                          # 후쿠오카 2026-12-12 추가(관제편 230차) — 15분마다 5번 = 하루 480번. 후쿠오카는 22:00 ~ 07:00(현지) 운용 시간 밖이라 그동안은 지나가는 기체뿐
 REC = {'am': (7, 30), 'noon': (12, 0), 'pm': (18, 0)}                            # 현지 시각(일본 · 한국 모두 UTC+9)
 URL = 'https://api.adsb.lol/v2/point/{0}/{1}/{2}'
 UA = {'User-Agent': 'AIRLINE-SAGA-ATC traffic snapshot (educational game; 15 min)'}
