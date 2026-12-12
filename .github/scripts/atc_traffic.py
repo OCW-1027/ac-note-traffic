@@ -11,17 +11,21 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
 APTS = {'rjtt': (35.5533, 139.7811, 80), 'rksi': (37.4602, 126.4407, 80),      # 위도, 경도, 반지름(NM, adsb.lol 최대 250)
         'rkpk': (35.1795, 128.9382, 80),                                          # 김해 2026-12-06 추가(관제편 139차) — 15분마다 3번 = 하루 288번
         'rjcc': (42.7752, 141.6923, 80),                                          # 신치토세 2026-12-07 추가(관제편 149차)
-        'rjff': (33.5844, 130.4517, 80)}                                          # 후쿠오카 2026-12-12 추가(관제편 230차) — 15분마다 5번 = 하루 480번. 후쿠오카는 22:00 ~ 07:00(현지) 운용 시간 밖이라 그동안은 지나가는 기체뿐
+        'rjff': (33.5844, 130.4517, 80)}                                          # 후쿠오카 2026-12-12 추가(관제편 230차) — 15분마다 5번 = 하루 480번. 후쿠오카의 이착륙은 원칙적으로 07:00 ~ 22:00(현지) — 그 밖의 시간에는 기체가 적음(예외 이착륙은 있을 수 있음)
 REC = {'am': (7, 30), 'noon': (12, 0), 'pm': (18, 0)}                            # 현지 시각(일본 · 한국 모두 UTC+9)
 URL = 'https://api.adsb.lol/v2/point/{0}/{1}/{2}'
 UA = {'User-Agent': 'AIRLINE-SAGA-ATC traffic snapshot (educational game; 15 min)'}
 
+T0 = time.time(); BUDGET = 200      # 전체 받기 시간 한도(초) — 작업 한도(7분) 안에 데이터 게시까지 끝나게. 한 공항 최악 = 20초 × 2번 + 쉬기 5초 = 45초, 5개 공항 225초 → 한도를 넘으면 남은 공항은 한 번만 시도
+
 def get(lat, lon, r):
-    for k in range(3):
+    for k in range(2):
         try:
-            with urllib.request.urlopen(urllib.request.Request(URL.format(lat, lon, r), headers=UA), timeout=30) as f: return json.load(f)
+            with urllib.request.urlopen(urllib.request.Request(URL.format(lat, lon, r), headers=UA), timeout=20) as f: return json.load(f)
         except Exception as e:
-            print('retry', k, e); time.sleep(5 + 10 * k)
+            print('retry', k, e)
+            if k or time.time() - T0 > BUDGET: break
+            time.sleep(5)
     return None
 
 def num(v, nd=0):
