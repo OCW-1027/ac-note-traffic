@@ -16,7 +16,7 @@ REC = {'am': (7, 30), 'noon': (12, 0), 'pm': (18, 0)}                           
 URL = 'https://api.adsb.lol/v2/point/{0}/{1}/{2}'
 UA = {'User-Agent': 'AIRLINE-SAGA-ATC traffic snapshot (educational game; 15 min)'}
 
-T0 = time.time(); BUDGET = 200      # 전체 받기 시간 한도(초) — 작업 한도(7분) 안에 데이터 게시까지 끝나게. 한 공항 최악 = 20초 × 2번 + 쉬기 5초 = 45초, 5개 공항 225초 → 한도를 넘으면 남은 공항은 한 번만 시도
+T0 = time.time(); BUDGET = 200      # 재시도를 그만두는 기준(초) — 시작한 지 이 시간을 넘으면 실패한 호출을 다시 하지 않음(받기 전체의 상한이 아님). 한 공항 최악 = 20초 × 2번 + 쉬기 5초 = 45초, 5개 공항 모두 실패해도 225초 — 작업 한도(7분) 안에 데이터 게시까지 끝남
 
 def get(lat, lon, r):
     for k in range(2):
